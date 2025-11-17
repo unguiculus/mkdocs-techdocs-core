@@ -173,3 +173,16 @@ class TestTechDocsCore(unittest.TestCase):
         self.assertTrue(
             "alternate_style" in final_config["mdx_configs"]["pymdownx.tabbed"]
         )
+
+    def test_asciidoctor_enabled(self):
+        self.techdocscore.config["use_asciidoctor"] = True
+        final_config = self.techdocscore.on_config(self.techdocscore.config)
+
+        # Check if asciidoc plugin is in the plugins list
+        self.assertTrue("asciidoc" in final_config["plugins"])
+
+    def test_asciidoctor_disabled_by_default(self):
+        final_config = self.techdocscore.on_config(self.techdocscore.config)
+
+        # Check that asciidoc plugin is not in the plugins list by default
+        self.assertFalse("asciidoc" in final_config["plugins"])

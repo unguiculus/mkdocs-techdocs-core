@@ -1,0 +1,92 @@
+= AsciiDoc Example Page
+:toc:
+:icons: font
+:source-highlighter: pygments
+
+== Introduction
+
+This is an example AsciiDoc page to demonstrate Asciidoctor support in TechDocs.
+
+== Features
+
+AsciiDoc provides many powerful features for technical documentation:
+
+* Rich formatting options
+* Code blocks with syntax highlighting
+* Tables and lists
+* Admonitions and callouts
+
+== Code Example
+
+Here's a simple Python code example:
+
+[source,python]
+----
+def hello_world():
+    """A simple hello world function."""
+    print("Hello, World!")
+    return True
+
+if __name__ == "__main__":
+    hello_world()
+----
+
+== Admonitions
+
+[NOTE]
+====
+This is a note admonition. It provides additional information.
+====
+
+[WARNING]
+====
+This is a warning admonition. Pay attention to important details.
+====
+
+[TIP]
+====
+This is a tip admonition. Here's a helpful suggestion.
+====
+
+== Tables
+
+.Sample Table
+|===
+|Column 1 |Column 2 |Column 3
+
+|Row 1, Col 1
+|Row 1, Col 2
+|Row 1, Col 3
+
+|Row 2, Col 1
+|Row 2, Col 2
+|Row 2, Col 3
+|===
+
+== Lists
+
+=== Unordered List
+
+* First item
+* Second item
+** Nested item 1
+** Nested item 2
+* Third item
+
+=== Ordered List
+
+. First step
+. Second step
+.. Sub-step A
+.. Sub-step B
+. Third step
+
+== Links
+
+You can link to other pages: link:index.md[Home Page]
+
+External links work too: https://asciidoctor.org[Asciidoctor Documentation]
+
+== Conclusion
+
+AsciiDoc is a powerful markup language that works seamlessly with Markdown in TechDocs.

@@ -41,6 +41,16 @@ plugins:
       use_pymdownx_blocks: true
 ```
 
+(Optional) To enable Asciidoctor support for processing AsciiDoc files alongside Markdown, you need to add the following configuration to your `mkdocs.yml`:
+
+```yaml
+plugins:
+  - techdocs-core:
+      use_asciidoctor: true
+```
+
+With Asciidoctor enabled, you can include `.adoc` or `.asciidoc` files in your documentation alongside `.md` files. The plugin will automatically process them and convert them to HTML.
+
 ## Development
 
 ### Running Locally
@@ -111,6 +121,7 @@ TechDocs Core plugin:
 
 - [search](https://www.mkdocs.org/user-guide/configuration/#search): A search plugin is provided by default with MkDocs which uses [lunr.js](https://lunrjs.com/) as a search engine.
 - [mkdocs-monorepo-plugin](https://github.com/backstage/mkdocs-monorepo-plugin): This plugin enables you to build multiple sets of documentation in a single MkDocs project. It is designed to address writing documentation in Spotify's largest and most business-critical codebases (typically monoliths or monorepos).
+- [mkdocs-asciidoc-plugin](https://github.com/pawamoy/mkdocs-asciidoc-plugin) (optional): When `use_asciidoctor: true` is configured, this plugin enables processing of AsciiDoc files (`.adoc`, `.asciidoc`) alongside Markdown files in your documentation.
 
 **Extensions**:
 

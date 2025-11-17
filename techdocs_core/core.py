@@ -27,6 +27,12 @@ from mkdocs_monorepo_plugin.plugin import MonorepoPlugin
 from pymdownx.emoji import to_svg
 from pymdownx.extra import extra_extensions
 
+try:
+    from mkdocs_asciidoc_plugin.plugin import AsciidocPlugin
+    ASCIIDOC_AVAILABLE = True
+except ImportError:
+    ASCIIDOC_AVAILABLE = False
+
 log = logging.getLogger(__name__)
 
 TECHDOCS_DEFAULT_THEME = "material"
@@ -35,6 +41,7 @@ TECHDOCS_DEFAULT_THEME = "material"
 class TechDocsCoreConfig(Config):
     use_material_search = config_options.Type(bool, default=False)
     use_pymdownx_blocks = config_options.Type(bool, default=False)
+    use_asciidoctor = config_options.Type(bool, default=False)
 
 
 class TechDocsCore(BasePlugin[TechDocsCoreConfig]):
@@ -85,6 +92,7 @@ class TechDocsCore(BasePlugin[TechDocsCoreConfig]):
         # Plugins
         use_material_search = self.config["use_material_search"]
         use_pymdownx_blocks = self.config["use_pymdownx_blocks"]
+        use_asciidoctor = self.config["use_asciidoctor"]
         del config["plugins"]["techdocs-core"]
 
         if use_material_search:
@@ -97,6 +105,20 @@ class TechDocsCore(BasePlugin[TechDocsCoreConfig]):
         monorepo_plugin.load_config({})
         config["plugins"]["search"] = search_plugin
         config["plugins"]["monorepo"] = monorepo_plugin
+
+        # Add Asciidoctor plugin if enabled and available
+        if use_asciidoctor:
+            if ASCIIDOC_AVAILABLE:
+                asciidoc_plugin = AsciidocPlugin()
+                asciidoc_plugin.load_config({})
+                config["plugins"]["asciidoc"] = asciidoc_plugin
+                log.info("[mkdocs-techdocs-core] Asciidoctor support enabled")
+            else:
+                log.warning(
+                    "[mkdocs-techdocs-core] Asciidoctor support requested but "
+                    "mkdocs-asciidoc-plugin is not installed. "
+                    "Install it with: pip install mkdocs-asciidoc-plugin"
+                )
 
         # Markdown Extensions
         if "markdown_extensions" not in config:
